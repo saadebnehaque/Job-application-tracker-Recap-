@@ -61,7 +61,7 @@
         <div id="cardContainer" class=" space-y-4">
 
             <!-- Job Card -->
-            <div class="card p-6 border rounded-lg flex justify-between border-[#F1F2F4] bg-white">
+            <!-- <div class="card p-6 border rounded-lg flex justify-between border-[#F1F2F4] bg-white">
                 <div class=" space-y-5">
                     <div class="space-y-1">
                         <h3 class=" font-semibold text-xl text-[#002C5C]">Mobile First Corp</h3>
@@ -99,7 +99,7 @@
                 <div class="dltBtn p-2 border h-fit rounded-full bg-[#F8FAFC] border-[#F1F2F4]">
                     <img src="./Resources/delete.png" alt="Delete">
                 </div>
-            </div>
+            </div> -->
 
         </div>
 
@@ -113,7 +113,60 @@
         </div>
 
     </main>
+    
+<button id="openModal" class="fixed bottom-10 right-10 bg-[#3B82F6] text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-3xl hover:scale-110 transition-all z-50">
+    +
+</button>
 
+<div id="modalOverlay" class="fixed inset-0 bg-black/60 hidden flex items-center justify-center p-4 ">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-8 relative animate-in fade-in zoom-in duration-300">
+        <h3 class="text-2xl font-bold text-[#002C5C] mb-6">Add New Job Application</h3>
+        
+        <form id="jobForm" class="space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-[#323B49] mb-1">Company Name</label>
+                    <input type="text" id="companyName" placeholder="e.g. Google" required class="w-full border border-[#E6E7E9] rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-[#323B49] mb-1">Job Title</label>
+                    <input type="text" id="jobTitle" placeholder="e.g. Frontend Dev" required class="w-full border border-[#E6E7E9] rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-[#323B49] mb-1">Location</label>
+                    <input type="text" id="jobLocation" placeholder="e.g. Remote / Dhaka" required class="w-full border border-[#E6E7E9] rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-[#323B49] mb-1">Job Type</label>
+                    <select id="jobType" required class="w-full border border-[#E6E7E9] rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Internship">Internship</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-[#323B49] mb-1">Salary Range</label>
+                <input type="text" id="salary" placeholder="e.g. $130,000 - $175,000" required class="w-full border border-[#E6E7E9] rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-[#323B49] mb-1">Description</label>
+                <textarea id="jobDesc" rows="3" placeholder="Build cross-platform applications..." required class="w-full border border-[#E6E7E9] rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+
+            <div class="flex gap-3 pt-4">
+                <button type="button" id="closeModal" class="flex-1 bg-gray-100 text-gray-600 py-3 rounded-lg font-bold hover:bg-gray-200 transition-colors">Cancel</button>
+                <button type="submit" class="flex-1 bg-[#3B82F6] text-white py-3 rounded-lg font-bold hover:bg-[#2563EB] shadow-lg shadow-blue-200 transition-colors">Post Job</button>
+            </div>
+        </form>
+    </div>
+</div>
     <script src="./script.js"></script>
 
 </body>
