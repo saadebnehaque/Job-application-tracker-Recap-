@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <link rel="shortcut icon" href="./Resources/jobs.png" type="image/x-icon">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: "Geist", sans-serif;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+
+<body class=" bg-[#F8FAFC]">
+
+    <header class=" container mx-auto mt-15 flex flex-col gap-5">
+        <h1 class=" text-[#002C5C] font-bold text-[32px]">Job Application Tracker</h1>
+
+        <div class=" grid grid-cols-3 gap-4">
+            <div class=" flex flex-col gap-2 p-5 bg-white rounded-lg border border-[#F1F2F4]">
+                <p class=" text-[#323B49] font-medium text-[14px]">Total</p>
+                <h2 id="totalCount" class=" text-3xl font-bold text-[#002C5C]"></h2>
+            </div>
+
+            <div class=" flex flex-col gap-2 p-5 bg-white rounded-lg border border-[#F1F2F4]">
+                <p class=" text-[#323B49] font-medium text-[14px]">Interview</p>
+                <h2 id="interviewCount" class=" text-3xl font-bold text-[#10B981]"></h2>
+            </div>
+
+            <div class=" flex flex-col gap-2 p-5 bg-white rounded-lg border border-[#F1F2F4]">
+                <p class=" text-[#323B49] font-medium text-[14px]">Rejected</p>
+                <h2 id="rejectedCount" class=" text-3xl font-bold text-[#EF4444]"></h2>
+            </div>
+        </div>
+    </header>
+
+    <hr class=" container mx-auto my-7.5 border-[#E6E7E9]">
+
+    <main class=" container mx-auto">
+
+        <div class=" flex justify-between mb-6">
+            <h3 class=" text-xl font-semibold text-[#002C5C]">Available Jobs</h3>
+            <p id="availableJobs" class=" font-medium text-[#64748B]">8 jobs</p>
+        </div>
+
+        <div id="tabs" class=" mb-4 space-x-2">
+            <button class="tabBtn bg-[#3B82F6] text-white min-w-20 py-2 px-3 rounded font-semibold text-xs">All</button>
+            <button
+                class="tabBtn  bg-white text-[#64748B] border border-[#F1F2F4] min-w-20 py-2 px-3 rounded font-semibold text-xs">Interview</button>
+            <button
+                class="tabBtn bg-white text-[#64748B] border border-[#F1F2F4] min-w-20 py-2 px-3 rounded font-semibold text-xs">Rejected</button>
+        </div>
+
+        <div id="cardContainer" class=" space-y-4">
+
+            <!-- Job Card -->
+            <div class="card p-6 border rounded-lg flex justify-between border-[#F1F2F4] bg-white">
+                <div class=" space-y-5">
+                    <div class="space-y-1">
+                        <h3 class=" font-semibold text-xl text-[#002C5C]">Mobile First Corp</h3>
+                        <p class=" text-[#64748B]">React Native Developer</p>
+                    </div>
+
+                    <p class=" text-[#64748B] text-[14px]">Remote • Full-time • $130,000 - $175,000</p>
+
+                    <div class=" space-y-2">
+                        <div class="status">
+
+                            <button
+                                class=" text-[#002C5C] bg-[#EEF4FF] py-2 px-3 rounded font-medium text-[14px] border border-[#EEF4FF]">Not
+                                Applied</button>
+                        </div>
+
+                        <p class=" text-[14px] text-[#323B49]">Build cross-platform mobile applications using React
+                            Native.</p>
+                    </div>
+
+                    <div>
+                        <div class=" space-x-2">
+                            <button
+                                class=" py-2 px-3 text-[#10B981] border rounded font-semibold text-[14px]">INTERVIEW</button>
+                            <button
+                                class=" py-2 px-3 text-[#EF4444] border rounded font-semibold text-[14px]">REJECTED</button>
+                        </div>
+
+                        <div class="dltBtn hidden">
+                            <p>Delete</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dltBtn p-2 border h-fit rounded-full bg-[#F8FAFC] border-[#F1F2F4]">
+                    <img src="./Resources/delete.png" alt="Delete">
+                </div>
+            </div>
+
+        </div>
+
+        <div id="noJob"
+            class="flex flex-col gap-2 items-center text-center bg-white container mx-auto p-40 border rounded-lg border-[#F1F2F4]">
+            <img src="./Resources/jobs.png" alt="No Jobs">
+            <div class=" space-y-1">
+                <h3 class=" text-[#002C5C] font-semibold text-2xl">No jobs available</h3>
+                <p class=" text-[#64748B]">Check back soon for new opportunities</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html>
