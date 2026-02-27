@@ -18,157 +18,109 @@
     </style>
 </head>
 
-<body class=" bg-[#F8FAFC]">
+<body class="bg-[#F8FAFC]">
 
-    <header class=" container mx-auto mt-15 flex flex-col gap-5">
-        <h1 class=" text-[#002C5C] font-bold text-[32px]">Job Application Tracker</h1>
+    <header class="container mx-auto mt-15 flex flex-col gap-5">
+        <h1 class="text-[#002C5C] font-bold text-[32px]">Job Application Tracker</h1>
 
-        <div class=" grid grid-cols-3 gap-4">
-            <div class=" flex flex-col gap-2 p-5 bg-white rounded-lg border border-[#F1F2F4]">
-                <p class=" text-[#323B49] font-medium text-[14px]">Total</p>
-                <h2 id="totalCount" class=" text-3xl font-bold text-[#002C5C]"></h2>
+        <div class="grid grid-cols-3 gap-4">
+            <div class="flex flex-col gap-2 p-5 bg-white rounded-lg border border-[#F1F2F4]">
+                <p class="text-[#323B49] font-medium text-[14px]">Total</p>
+                <h2 id="totalCount" class="text-3xl font-bold text-[#002C5C]">0</h2>
             </div>
 
-            <div class=" flex flex-col gap-2 p-5 bg-white rounded-lg border border-[#F1F2F4]">
-                <p class=" text-[#323B49] font-medium text-[14px]">Interview</p>
-                <h2 id="interviewCount" class=" text-3xl font-bold text-[#10B981]"></h2>
+            <div class="flex flex-col gap-2 p-5 bg-white rounded-lg border border-[#F1F2F4]">
+                <p class="text-[#323B49] font-medium text-[14px]">Interview</p>
+                <h2 id="interviewCount" class="text-3xl font-bold text-[#10B981]">0</h2>
             </div>
 
-            <div class=" flex flex-col gap-2 p-5 bg-white rounded-lg border border-[#F1F2F4]">
-                <p class=" text-[#323B49] font-medium text-[14px]">Rejected</p>
-                <h2 id="rejectedCount" class=" text-3xl font-bold text-[#EF4444]"></h2>
+            <div class="flex flex-col gap-2 p-5 bg-white rounded-lg border border-[#F1F2F4]">
+                <p class="text-[#323B49] font-medium text-[14px]">Rejected</p>
+                <h2 id="rejectedCount" class="text-3xl font-bold text-[#EF4444]">0</h2>
             </div>
         </div>
     </header>
 
-    <hr class=" container mx-auto my-7.5 border-[#E6E7E9]">
+    <hr class="container mx-auto my-7.5 border-[#E6E7E9]">
 
-    <main class=" container mx-auto">
-
-        <div class=" flex justify-between mb-6">
-            <h3 class=" text-xl font-semibold text-[#002C5C]">Available Jobs</h3>
-            <p id="availableJobs" class=" font-medium text-[#64748B]">8 jobs</p>
+    <main class="container mx-auto">
+        <div class="flex justify-between mb-6">
+            <h3 class="text-xl font-semibold text-[#002C5C]">Available Jobs</h3>
+            <p id="availableJobs" class="font-medium text-[#64748B]">0 jobs</p>
         </div>
 
-        <div id="tabs" class=" mb-4 space-x-2">
+        <div id="tabs" class="mb-4 space-x-2">
             <button class="tabBtn bg-[#3B82F6] text-white min-w-20 py-2 px-3 rounded font-semibold text-xs">All</button>
-            <button
-                class="tabBtn  bg-white text-[#64748B] border border-[#F1F2F4] min-w-20 py-2 px-3 rounded font-semibold text-xs">Interview</button>
-            <button
-                class="tabBtn bg-white text-[#64748B] border border-[#F1F2F4] min-w-20 py-2 px-3 rounded font-semibold text-xs">Rejected</button>
+            <button class="tabBtn bg-white text-[#64748B] border border-[#F1F2F4] min-w-20 py-2 px-3 rounded font-semibold text-xs">Interview</button>
+            <button class="tabBtn bg-white text-[#64748B] border border-[#F1F2F4] min-w-20 py-2 px-3 rounded font-semibold text-xs">Rejected</button>
         </div>
 
-        <div id="cardContainer" class=" space-y-4">
+        <div id="cardContainer" class="space-y-4"></div>
 
-            <!-- Job Card -->
-            <!-- <div class="card p-6 border rounded-lg flex justify-between border-[#F1F2F4] bg-white">
-                <div class=" space-y-5">
-                    <div class="space-y-1">
-                        <h3 class=" font-semibold text-xl text-[#002C5C]">Mobile First Corp</h3>
-                        <p class=" text-[#64748B]">React Native Developer</p>
-                    </div>
-
-                    <p class=" text-[#64748B] text-[14px]">Remote • Full-time • $130,000 - $175,000</p>
-
-                    <div class=" space-y-2">
-                        <div class="status">
-
-                            <button
-                                class=" text-[#002C5C] bg-[#EEF4FF] py-2 px-3 rounded font-medium text-[14px] border border-[#EEF4FF]">Not
-                                Applied</button>
-                        </div>
-
-                        <p class=" text-[14px] text-[#323B49]">Build cross-platform mobile applications using React
-                            Native.</p>
-                    </div>
-
-                    <div>
-                        <div class=" space-x-2">
-                            <button
-                                class=" py-2 px-3 text-[#10B981] border rounded font-semibold text-[14px]">INTERVIEW</button>
-                            <button
-                                class=" py-2 px-3 text-[#EF4444] border rounded font-semibold text-[14px]">REJECTED</button>
-                        </div>
-
-                        <div class="dltBtn hidden">
-                            <p>Delete</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="dltBtn p-2 border h-fit rounded-full bg-[#F8FAFC] border-[#F1F2F4]">
-                    <img src="./Resources/delete.png" alt="Delete">
-                </div>
-            </div> -->
-
-        </div>
-
-        <div id="noJob"
-            class="flex flex-col gap-2 items-center text-center bg-white container mx-auto p-40 border rounded-lg border-[#F1F2F4]">
+        <div id="noJob" class="flex flex-col gap-2 items-center text-center bg-white container mx-auto p-40 border rounded-lg border-[#F1F2F4]">
             <img src="./Resources/jobs.png" alt="No Jobs">
-            <div class=" space-y-1">
-                <h3 class=" text-[#002C5C] font-semibold text-2xl">No jobs available</h3>
-                <p class=" text-[#64748B]">Check back soon for new opportunities</p>
+            <div class="space-y-1">
+                <h3 class="text-[#002C5C] font-semibold text-2xl">No jobs available</h3>
+                <p class="text-[#64748B]">Check back soon for new opportunities</p>
             </div>
         </div>
-
     </main>
-    
-<button id="openModal" class="fixed bottom-10 right-10 bg-[#3B82F6] text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-3xl hover:scale-110 transition-all z-50">
-    +
-</button>
 
-<div id="modalOverlay" class="fixed inset-0 bg-black/60 hidden flex items-center justify-center p-4 ">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-8 relative animate-in fade-in zoom-in duration-300">
-        <h3 class="text-2xl font-bold text-[#002C5C] mb-6">Add New Job Application</h3>
-        
-        <form id="jobForm" class="space-y-4">
-            <div class="grid grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-sm font-semibold text-[#323B49] mb-1">Company Name</label>
-                    <input type="text" id="companyName" placeholder="e.g. Google" required class="w-full border border-[#E6E7E9] rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+    <button id="openModal" class="fixed bottom-10 right-10 bg-[#3B82F6] text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-3xl hover:scale-110 transition-all z-50">
+        +
+    </button>
+
+    <div id="modalOverlay" class="fixed inset-0 bg-black/60 hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-8 relative">
+            <h3 id="modalTitle" class="text-2xl font-bold text-[#002C5C] mb-6">Add New Job Application</h3>
+
+            <form id="jobForm" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-[#323B49] mb-1">Company Name</label>
+                        <input type="text" id="companyName" required class="w-full border border-[#E6E7E9] rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-[#323B49] mb-1">Job Title</label>
+                        <input type="text" id="jobTitle" required class="w-full border border-[#E6E7E9] rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-sm font-semibold text-[#323B49] mb-1">Job Title</label>
-                    <input type="text" id="jobTitle" placeholder="e.g. Frontend Dev" required class="w-full border border-[#E6E7E9] rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-[#323B49] mb-1">Location</label>
+                        <input type="text" id="jobLocation" required class="w-full border border-[#E6E7E9] rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-[#323B49] mb-1">Job Type</label>
+                        <select id="jobType" required class="w-full border border-[#E6E7E9] rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="Full-time">Full-time</option>
+                            <option value="Part-time">Part-time</option>
+                            <option value="Contract">Contract</option>
+                            <option value="Internship">Internship</option>
+                        </select>
+                    </div>
                 </div>
-            </div>
 
-            <div class="grid grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-sm font-semibold text-[#323B49] mb-1">Location</label>
-                    <input type="text" id="jobLocation" placeholder="e.g. Remote / Dhaka" required class="w-full border border-[#E6E7E9] rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <label class="block text-sm font-semibold text-[#323B49] mb-1">Salary Range</label>
+                    <input type="text" id="salary" required class="w-full border border-[#E6E7E9] rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
+
                 <div>
-                    <label class="block text-sm font-semibold text-[#323B49] mb-1">Job Type</label>
-                    <select id="jobType" required class="w-full border border-[#E6E7E9] rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="Full-time">Full-time</option>
-                        <option value="Part-time">Part-time</option>
-                        <option value="Contract">Contract</option>
-                        <option value="Internship">Internship</option>
-                    </select>
+                    <label class="block text-sm font-semibold text-[#323B49] mb-1">Description</label>
+                    <textarea id="jobDesc" rows="3" required class="w-full border border-[#E6E7E9] rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-blue-500"></textarea>
                 </div>
-            </div>
 
-            <div>
-                <label class="block text-sm font-semibold text-[#323B49] mb-1">Salary Range</label>
-                <input type="text" id="salary" placeholder="e.g. $130,000 - $175,000" required class="w-full border border-[#E6E7E9] rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            </div>
-
-            <div>
-                <label class="block text-sm font-semibold text-[#323B49] mb-1">Description</label>
-                <textarea id="jobDesc" rows="3" placeholder="Build cross-platform applications..." required class="w-full border border-[#E6E7E9] rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-            </div>
-
-            <div class="flex gap-3 pt-4">
-                <button type="button" id="closeModal" class="flex-1 bg-gray-100 text-gray-600 py-3 rounded-lg font-bold hover:bg-gray-200 transition-colors">Cancel</button>
-                <button type="submit" class="flex-1 bg-[#3B82F6] text-white py-3 rounded-lg font-bold hover:bg-[#2563EB] shadow-lg shadow-blue-200 transition-colors">Post Job</button>
-            </div>
-        </form>
+                <div class="flex gap-3 pt-4">
+                    <button type="button" id="closeModal" class="flex-1 bg-gray-100 text-gray-600 py-3 rounded-lg font-bold">Cancel</button>
+                    <button type="submit" id="submitBtn" class="flex-1 bg-[#3B82F6] text-white py-3 rounded-lg font-bold">Post Job</button>
+                </div>
+            </form>
+        </div>
     </div>
-</div>
-    <script src="./script.js"></script>
 
+    <script src="./script.js"></script>
 </body>
 
 </html>
